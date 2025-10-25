@@ -1,0 +1,113 @@
+/* -------------------------------------- */
+/* ESTILOS GERAIS */
+/* -------------------------------------- */
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0; 
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Estilos para o texto */
+h1 {
+    color: #333;
+    font-size: 2.2em;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #555;
+    font-size: 1.1em;
+    max-width: 700px;
+    margin: 0 auto 15px auto;
+    line-height: 1.6;
+}
+
+.assinatura {
+    margin-top: 30px;
+    font-style: italic;
+    color: #777;
+    font-size: 1em;
+}
+
+
+/* -------------------------------------- */
+/* ESTILOS DA TROMPA AZUL (AQUI ESTÁ A MÁGICA) */
+/* -------------------------------------- */
+
+.horn-wrapper {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    margin-bottom: 40px;
+    /* Ajusta a inclinação geral do instrumento */
+    transform: rotate(15deg); 
+}
+
+.blue-french-horn {
+    /* Base: um pequeno círculo que será o centro da espiral */
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    /* Cor de base para as voltas */
+    background-color: #004d99; 
+    
+    /* Cria as voltas da trompa com BOX-SHADOWS */
+    box-shadow: 
+        /* Primeira volta */
+        -20px -20px 0 10px #004d99, 
+        -40px -40px 0 10px #004d99, 
+        /* Segunda volta */
+        -60px 0px 0 10px #004d99, 
+        -80px 20px 0 10px #004d99,
+        /* Terceira volta */
+        -40px 60px 0 10px #004d99,
+        /* Quarta volta */
+        20px 40px 0 10px #004d99;
+
+    /* A Campana (Sino) da Trompa */
+    /* Cria um sino na parte superior direita usando o pseudo-elemento ::before */
+    /* Ele ficará em uma posição relativa ao centro da trompa */
+    /* Usa uma borda e um radius para criar uma forma semi-ovalada */
+}
+
+.blue-french-horn::before {
+    content: '';
+    position: absolute;
+    /* Posição no lado superior-direito */
+    top: -120px;
+    left: 40px; 
+    width: 35px; 
+    height: 50px; 
+    
+    /* Campana: usa borda e radius para criar o formato curvo */
+    border: 15px solid #004d99;
+    border-radius: 0 50px 0 0; /* A curva principal do sino */
+    border-bottom: none; /* Remove a borda de baixo */
+    border-left: none; /* Remove a borda da esquerda */
+    transform: rotate(30deg); /* Angula para parecer que está apontando */
+    
+    /* Adiciona o bocal (o começo) com o pseudo-elemento ::after */
+}
+
+.blue-french-horn::after {
+    content: '';
+    position: absolute;
+    /* Posição no lado inferior-esquerdo */
+    bottom: -100px;
+    left: -120px;
+    width: 40px;
+    height: 10px;
+    background-color: #004d99; 
+    border-radius: 5px;
+    transform: rotate(10deg);
+}
